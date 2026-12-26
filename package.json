@@ -1,0 +1,17 @@
+{
+  "name": "ai-agent-studio",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "npm run dev --workspace @studio/web",
+    "build": "npm run build --workspace @studio/web",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate"
+  },
+  "workspaces": [
+    "apps/web"
+  ],
+  "engines": {
+    "node": ">=20"
+  }
+}
