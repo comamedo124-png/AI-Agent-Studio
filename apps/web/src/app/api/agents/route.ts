@@ -68,7 +68,7 @@ export async function POST(request: NextRequest) {
     const description = typeof body?.description === "string" ? body.description.trim() : "";
     const instructions = typeof body?.instructions === "string" ? body.instructions.trim() : "";
     const modelProvider = typeof body?.modelProvider === "string" ? body.modelProvider : "openai";
-    const modelName = typeof body?.modelName === "string" ? body.modelName : "gpt-4o-mini";
+    const modelName = typeof body?.modelName === "string" ? body.modelName : "gpt-4.1-mini";
 
     if (name.length < 2 || name.length > 80) {
       return NextResponse.json({ error: "اسم الوكيل يجب أن يكون بين حرفين و80 حرفاً" }, { status: 400 });
