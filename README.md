@@ -1,20 +1,34 @@
-# AI Agent Studio — Neon edition
+# AI Agent Studio
 
-Multi-tenant SaaS starter for building, operating and monetizing AI agents.
+منصة عربية/إنجليزية لتصميم وكلاء الذكاء الاصطناعي وإدارة أدواتهم وتشغيلاتهم.
 
-## Stack
-- Next.js App Router + TypeScript
-- Neon Serverless PostgreSQL
-- Drizzle ORM
-- FastAPI runtime boundary (execution adapter intentionally not enabled yet)
-- Vercel for the web application
+## التقنية
 
-## Provisioning required
-1. In Vercel, open Storage / Marketplace and add **Neon** to the AI Agent Studio Vercel project.
-2. Complete the Neon account authorization and database creation.
-3. Ensure the integration provides `DATABASE_URL` (pooled) and `DATABASE_URL_UNPOOLED` (direct).
-4. Add the variables to Development, Preview and Production as appropriate.
-5. Apply SQL migration `database/migrations/0001_core.sql` using a migration-capable direct connection.
-6. Configure an authentication provider before enabling customer-facing routes.
+- Next.js 15 + React 19 + TypeScript
+- Neon PostgreSQL
+- Vercel deployment
 
-No live database was created by generating this starter. No credentials are included.
+## التشغيل المحلي
+
+1. انسخ `.env.example` إلى `apps/web/.env.local` أو عرّف المتغيرات في بيئة التشغيل.
+2. اضبط `DATABASE_URL` على قاعدة Neon الخاصة بالمشروع.
+3. ثبّت الاعتماديات من جذر المستودع: `npm install`.
+4. شغّل: `npm run dev`.
+
+## الفحوصات
+
+- `npm run typecheck`
+- `npm run build`
+- `GET /api/health` يفحص اتصال PostgreSQL فعليًا دون كشف بيانات الاتصال.
+
+## قاعدة البيانات
+
+الترحيل الأساسي في `database/migrations/0001_core.sql`. يحتوي على مؤسسات وأعضاء ووكلاء وإصدارات وأدوات وتشغيلات. الترحيل إضافي وقابل لإعادة التشغيل باستخدام `IF NOT EXISTS`.
+
+## متغيرات البيئة
+
+راجع `.env.example`. لا تضع الأسرار أو ملفات البيئة الحقيقية في Git.
+
+## الحالة الحالية
+
+تم تجهيز واجهة مساحة العمل الأساسية، وربط Neon، وإنشاء جداول النواة. تسجيل الدخول ومحرر الوكلاء وتشغيل النماذج والتكاملات ما زالت مراحل تطوير لاحقة.
