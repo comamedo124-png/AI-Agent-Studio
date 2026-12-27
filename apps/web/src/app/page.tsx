@@ -1,7 +1,7 @@
-const features = [
-  { icon: "✦", title: "مصمم الوكلاء", description: "أنشئ وكلاء متخصصين وحدد أهدافهم وتعليماتهم وسلوكهم من مساحة عمل واحدة." },
-  { icon: "⌘", title: "الأدوات والتكاملات", description: "اربط الوكلاء بواجهات API ومصادر البيانات والأدوات التي يحتاجونها." },
-  { icon: "◷", title: "التشغيل والمراقبة", description: "تابع عمليات التنفيذ والتكلفة والأداء وسجل الأحداث لحظة بلحظة." },
+const modules = [
+  { icon: "✦", title: "إنشاء الوكلاء", detail: "صمّم وكيلك وحدد مهمته وتعليماته ونموذج الذكاء الاصطناعي.", state: "قيد التجهيز" },
+  { icon: "⌘", title: "الأدوات والاتصالات", detail: "اربط APIs ومصادر البيانات والخدمات الخارجية بأمان.", state: "قريبًا" },
+  { icon: "◷", title: "التشغيل والمراقبة", detail: "شغّل الوكلاء وتابع الجلسات والنتائج وسجل التنفيذ.", state: "قريبًا" },
 ];
 
 export default function Home() {
@@ -9,33 +9,28 @@ export default function Home() {
     <main className="shell">
       <header className="topbar">
         <div className="brand"><span className="brand-mark">✦</span><span>AI Agent Studio</span></div>
-        <div className="pill">منصة بناء الوكلاء الذكيّة · AR / EN</div>
+        <div className="top-actions"><span className="pill">مساحة العمل</span><span className="avatar">م</span></div>
       </header>
-      <section className="hero">
-        <div>
-          <div className="eyebrow">YOUR AI WORKSPACE</div>
-          <h1>حوّل أفكارك إلى <span className="gradient">وكلاء أذكياء</span></h1>
-          <p className="lead">منصة موحّدة لتصميم وكلاء الذكاء الاصطناعي، ربط الأدوات والبيانات، وتشغيل المهام ومراقبتها — من دون تعقيد.</p>
-          <div className="actions">
-            <a className="btn primary" href="#capabilities">استكشف المنصة ←</a>
-            <a className="btn" href="https://github.com/comamedo124-png/AI-Agent-Studio" target="_blank" rel="noreferrer">مستودع المشروع ↗</a>
-          </div>
-        </div>
-        <div className="pill"><span className="status"><span className="dot"/> البنية الأساسية قيد التجهيز</span></div>
+      <section className="welcome">
+        <div><div className="eyebrow">WORKSPACE OVERVIEW</div><h1>مرحبًا بك في <span className="gradient">استوديو الوكلاء</span></h1><p className="lead">مساحتك لبناء وكلاء ذكاء اصطناعي، توصيل الأدوات، وإدارة عمليات التشغيل من مكان واحد.</p></div>
+        <div className="workspace-chip"><span className="dot"/> البنية الأساسية متصلة</div>
       </section>
-      <div className="section-head" id="capabilities"><h2>كل ما تحتاجه لبناء وكيلك</h2><span className="pill">المرحلة الأولى</span></div>
+      <section className="metrics">
+        <article className="metric"><span>الوكلاء</span><strong>—</strong><small>لم يتم إنشاء وكلاء بعد</small></article>
+        <article className="metric"><span>التشغيلات</span><strong>—</strong><small>سجل التشغيل سيظهر هنا</small></article>
+        <article className="metric"><span>حالة قاعدة البيانات</span><strong className="metric-ok">متصلة</strong><small>Neon PostgreSQL</small></article>
+      </section>
+      <div className="section-head"><h2>ابدأ بناء منصتك</h2><span className="pill">المرحلة الأولى · التأسيس</span></div>
       <section className="grid">
-        {features.map((feature) => <article className="card" key={feature.title}>
-          <div className="card-icon">{feature.icon}</div><h3>{feature.title}</h3><p>{feature.description}</p>
+        {modules.map((item) => <article className="card module" key={item.title}>
+          <div className="card-icon">{item.icon}</div><div className="module-state">{item.state}</div><h3>{item.title}</h3><p>{item.detail}</p>
         </article>)}
       </section>
-      <div className="section-head"><h2>طبقة المنصة</h2><span className="status"><span className="dot"/> جاهز للتوصيل</span></div>
-      <section className="grid">
-        <article className="card"><div className="card-icon">◈</div><h3>PostgreSQL · Neon</h3><p>قاعدة بيانات مركزية متعددة المؤسسات، مع سجل إصدارات وتشغيلات الوكلاء.</p></article>
-        <article className="card"><div className="card-icon">⌁</div><h3>Next.js · Vercel</h3><p>واجهة ويب سريعة وواجهات API قابلة للتوسع والنشر المستمر.</p></article>
-        <article className="card"><div className="card-icon">⛨</div><h3>أمان وصلاحيات</h3><p>فصل بيانات المؤسسات، والتحقق من الوصول، وإدارة الأسرار من متغيرات البيئة.</p></article>
+      <section className="next-step">
+        <div><div className="eyebrow">NEXT MILESTONE</div><h2>محرر إنشاء الوكيل</h2><p>الخطوة التالية هي تجهيز محرر التعليمات والإعدادات، ثم ربطه بالحفظ والتشغيل الفعليين.</p></div>
+        <span className="next-icon">✧</span>
       </section>
-      <footer className="footer"><span>AI Agent Studio</span><span>Built for teams creating useful AI.</span></footer>
+      <footer className="footer"><span>AI Agent Studio</span><span>بناء وإدارة وكلاء الذكاء الاصطناعي</span></footer>
     </main>
   );
 }
