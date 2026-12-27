@@ -5,8 +5,8 @@
   "scripts": {
     "dev": "npm run dev --workspace @studio/web",
     "build": "npm run build --workspace @studio/web",
-    "db:generate": "drizzle-kit generate",
-    "db:migrate": "drizzle-kit migrate"
+    "start": "npm run start --workspace @studio/web",
+    "typecheck": "npm run typecheck --workspace @studio/web"
   },
   "workspaces": [
     "apps/web"
