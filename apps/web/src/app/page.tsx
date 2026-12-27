@@ -12,7 +12,7 @@ export default function Home() {
         <div className="top-actions"><span className="pill">مساحة العمل</span><span className="avatar">م</span></div>
       </header>
       <section className="welcome">
-        <div><div className="eyebrow">WORKSPACE OVERVIEW</div><h1>مرحبًا بك في <span className="gradient">استوديو الوكلاء</span></h1><p className="lead">مساحتك لبناء وكلاء ذكاء اصطناعي، توصيل الأدوات، وإدارة عمليات التشغيل من مكان واحد.</p></div>
+        <div><div className="eyebrow">WORKSPACE OVERVIEW</div><h1>مرحبًا بك في <span className="gradient">استوديو الوكلاء</span></h1><p className="lead">مساحتك لبناء وكلاء ذكاء اصطناعي، توصيل الأدوات، وإدارة عمليات التشغيل من مكان واحد.</p><div className="actions"><a className="btn primary" href="/auth/sign-up">ابدأ الآن ←</a><a className="btn" href="/auth/sign-in">تسجيل الدخول</a></div></div>
         <div className="workspace-chip"><span className="dot"/> البنية الأساسية متصلة</div>
       </section>
       <section className="metrics">
