@@ -1,10 +1,9 @@
-import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth/server";
 import SignOutButton from "./sign-out-button";
 
 export default async function DashboardPage() {
-  const { data: session } = await auth.getSession({ headers: await headers() });
+  const { data: session } = await auth.getSession();
   if (!session?.user) redirect("/auth/sign-in");
 
   return (
