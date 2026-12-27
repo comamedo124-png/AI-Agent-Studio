@@ -43,7 +43,8 @@ export async function POST(request: NextRequest, context: { params: Promise<{ id
       WHERE a.id = ${agentId}::uuid
       LIMIT 1
     `;
-    const agent = rows[0] as { id: string; name: string; organization_id: string; version_id: string; instructions: string; model_provider: string | null; model_name: string | null } | undefined;
+    const agentRows = rows as unknown as Array<{ id: string; name: string; organization_id: string; version_id: string; instructions: string; model_provider: string | null; model_name: string | null }>;
+    const agent = agentRows[0];
     if (!agent) return NextResponse.json({ error: "الوكيل غير موجود أو لا تملك صلاحية تشغيله" }, { status: 404 });
 
     const provider = agent.model_provider || "openai";
@@ -58,7 +59,8 @@ export async function POST(request: NextRequest, context: { params: Promise<{ id
       VALUES (${agent.organization_id}, ${agent.id}::uuid, ${agent.version_id}::uuid, 'running', ${JSON.stringify({ text: input })}::jsonb, now())
       RETURNING id
     `;
-    runId = String(created[0].id);
+    const createdRows = created as unknown as Array<{ id: string }>;
+    runId = String(createdRows[0].id);
 
     const result = await generateText({
       model,
