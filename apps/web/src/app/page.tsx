@@ -1,7 +1,7 @@
 const modules = [
-  { icon: "✦", title: "إنشاء الوكلاء", detail: "صمّم وكيلك وحدد مهمته وتعليماته ونموذج الذكاء الاصطناعي.", state: "قيد التجهيز" },
-  { icon: "⌘", title: "الأدوات والاتصالات", detail: "اربط APIs ومصادر البيانات والخدمات الخارجية بأمان.", state: "قريبًا" },
-  { icon: "◷", title: "التشغيل والمراقبة", detail: "شغّل الوكلاء وتابع الجلسات والنتائج وسجل التنفيذ.", state: "قريبًا" },
+  { icon: "✦", title: "إنشاء الوكلاء", detail: "أنشئ وكيلاً، اكتب تعليماته، اختر النموذج، واحفظ إصداراته داخل مساحة عملك.", state: "متاح الآن" },
+  { icon: "⌘", title: "الأدوات والاتصالات", detail: "المرحلة التالية: ربط الوكلاء بواجهات API ومصادر البيانات مع إدارة آمنة للأسرار.", state: "قيد التطوير" },
+  { icon: "◷", title: "التشغيل والمراقبة", detail: "شغّل الوكيل نصيًا وسجّل نتيجة كل عملية، ثم سنضيف لوحة مراقبة الاستخدام والتكلفة.", state: "تشغيل أساسي متاح" },
 ];
 
 export default function Home() {
@@ -12,25 +12,25 @@ export default function Home() {
         <div className="top-actions"><span className="pill">مساحة العمل</span><span className="avatar">م</span></div>
       </header>
       <section className="welcome">
-        <div><div className="eyebrow">WORKSPACE OVERVIEW</div><h1>مرحبًا بك في <span className="gradient">استوديو الوكلاء</span></h1><p className="lead">مساحتك لبناء وكلاء ذكاء اصطناعي، توصيل الأدوات، وإدارة عمليات التشغيل من مكان واحد.</p><div className="actions"><a className="btn primary" href="/auth/sign-up">ابدأ الآن ←</a><a className="btn" href="/auth/sign-in">تسجيل الدخول</a></div></div>
-        <div className="workspace-chip"><span className="dot"/> البنية الأساسية متصلة</div>
+        <div><div className="eyebrow">AI AGENT WORKSPACE</div><h1>مرحبًا بك في <span className="gradient">استوديو الوكلاء</span></h1><p className="lead">منصة لبناء وكلاء الذكاء الاصطناعي وإدارة تعليماتهم وإصداراتهم وتشغيلهم، مع تطوير التكاملات والسوق التجاري على مراحل.</p><div className="actions"><a className="btn primary" href="/auth/sign-up">أنشئ حسابك وابدأ ←</a><a className="btn" href="/auth/sign-in">تسجيل الدخول</a></div></div>
+        <div className="workspace-chip"><span className="dot"/> البنية الأساسية وقاعدة البيانات متصلتان</div>
       </section>
       <section className="metrics">
-        <article className="metric"><span>الوكلاء</span><strong>—</strong><small>لم يتم إنشاء وكلاء بعد</small></article>
-        <article className="metric"><span>التشغيلات</span><strong>—</strong><small>سجل التشغيل سيظهر هنا</small></article>
-        <article className="metric"><span>حالة قاعدة البيانات</span><strong className="metric-ok">متصلة</strong><small>Neon PostgreSQL</small></article>
+        <article className="metric"><span>مساحة العمل</span><strong>خاصة</strong><small>بيانات كل حساب معزولة</small></article>
+        <article className="metric"><span>إنشاء الوكلاء</span><strong>متاح</strong><small>حفظ الوكيل وإصداره الأول</small></article>
+        <article className="metric"><span>قاعدة البيانات</span><strong className="metric-ok">متصلة</strong><small>Neon PostgreSQL</small></article>
       </section>
-      <div className="section-head"><h2>ابدأ بناء منصتك</h2><span className="pill">المرحلة الأولى · التأسيس</span></div>
+      <div className="section-head"><h2>مكونات المنصة</h2><span className="pill">خطة تطوير مرحلية</span></div>
       <section className="grid">
         {modules.map((item) => <article className="card module" key={item.title}>
           <div className="card-icon">{item.icon}</div><div className="module-state">{item.state}</div><h3>{item.title}</h3><p>{item.detail}</p>
         </article>)}
       </section>
       <section className="next-step">
-        <div><div className="eyebrow">NEXT MILESTONE</div><h2>محرر إنشاء الوكيل</h2><p>الخطوة التالية هي تجهيز محرر التعليمات والإعدادات، ثم ربطه بالحفظ والتشغيل الفعليين.</p></div>
+        <div><div className="eyebrow">NEXT MILESTONE</div><h2>مركز الأدوات والاتصالات</h2><p>إضافة أدوات قابلة لإعادة الاستخدام، وربطها بالوكلاء مع صلاحيات واضحة وحماية مفاتيح الربط قبل تفعيل التشغيل الآلي.</p></div>
         <span className="next-icon">✧</span>
       </section>
-      <footer className="footer"><span>AI Agent Studio</span><span>بناء وإدارة وكلاء الذكاء الاصطناعي</span></footer>
+      <footer className="footer"><span>AI Agent Studio</span><span>منصة مستقلة لبناء وإدارة وتسويق وكلاء الذكاء الاصطناعي</span></footer>
     </main>
   );
 }
