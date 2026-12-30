@@ -18,8 +18,11 @@ export default function ResetPasswordPage() {
     if(password!==confirm){setError("كلمتا المرور غير متطابقتين.");return;}
     if(!token){setError("رابط الاستعادة غير صالح أو انتهت صلاحيته. اطلب رابطاً جديداً.");return;}
     setPending(true);
-    try{await authClient.resetPassword({newPassword:password,token});setDone(true);}
-    catch(err){console.error("password_reset_failed",err);setError("تعذر تغيير كلمة المرور. قد يكون الرابط منتهي الصلاحية؛ اطلب رابطاً جديداً.");}
+    try{
+      const result = await authClient.resetPassword({newPassword:password,token});
+      if (result.error) throw new Error(result.error.message || "تعذر تغيير كلمة المرور.");
+      setDone(true);
+    }catch(err){console.error("password_reset_failed",err);setError(err instanceof Error ? err.message : "تعذر تغيير كلمة المرور. قد يكون الرابط منتهي الصلاحية؛ اطلب رابطاً جديداً.");}
     finally{setPending(false);}
   }
   return <main className="auth-shell"><section className="auth-card">
