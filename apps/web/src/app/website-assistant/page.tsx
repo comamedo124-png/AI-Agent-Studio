@@ -134,7 +134,7 @@ export default function WebsiteAssistantPage() {
 
   const steps = ["إنشاء المساعد", "ربط الموقع", "قاعدة المعرفة", "التثبيت"];
   return <main className="wa-shell">
-    <header className="wa-top"><Link href="/" className="wa-brand"><span>✦</span> AI Agent Studio</Link><div className="wa-top-right"><span className="wa-chip">مساعد المواقع</span><Link href="/">العودة للرئيسية</Link></div></header>
+    <header className="wa-top"><Link href="/dashboard" className="wa-brand"><span>✦</span> AI Agent Studio</Link><div className="wa-top-right"><span className="wa-chip">مساعد المواقع</span><Link href="/dashboard">العودة إلى لوحة التحكم</Link></div></header>
     <section className="wa-hero"><div><div className="wa-eyebrow">WEBSITE ASSISTANT BUILDER</div><h1>أنشئ مساعد موقعك <em>بنفسك</em></h1><p>أجب عن أسئلة زوارك، وجّههم للصفحات الصحيحة، واستقبل طلبات الدعم. لا تحتاج إلى مبرمج أو مفتاح API مدفوع.</p></div><div className="wa-live"><i/> محرك قواعد سريع ومستقل</div></section>
     <div className="wa-layout">
       <aside className="wa-side"><div className="wa-side-title">خطوات الإعداد</div>{steps.map((s, i) => <button key={s} onClick={() => setStep(i)} className={step === i ? "wa-step active" : "wa-step"}><b>{i + 1}</b><span>{s}</span><small>{i < step ? "✓" : "›"}</small></button>)}<div className="wa-side-note"><strong>معلومة</strong><p>يمكنك تعديل الأسئلة والردود والدومينات في أي وقت بعد النشر.</p></div></aside>
