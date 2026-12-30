@@ -9,8 +9,8 @@ type User = { id?: string };
 type Context = { params: Promise<{ agentId: string }> };
 
 async function workspace() {
-  const { data } = await auth.getSession();
-  const user = data?.session?.user as User | undefined;
+  const { data: session } = await auth.getSession();
+  const user = session?.user as User | undefined;
   if (!user?.id) return { response: NextResponse.json({ error: "يجب تسجيل الدخول أولاً" }, { status: 401 }) };
   if (!process.env.DATABASE_URL) return { response: NextResponse.json({ error: "قاعدة البيانات غير مهيأة" }, { status: 503 }) };
   const sql = neon(process.env.DATABASE_URL);
