@@ -40,7 +40,7 @@ export default function SignInPage() {
           {error ? <p className="auth-error" role="alert">{error}</p> : null}
           <button className="btn primary auth-submit" disabled={pending}>{pending ? "جارٍ الدخول..." : "دخول إلى المنصة"}</button>
         </form>
-        <p className="auth-muted auth-foot">ليس لديك حساب؟ <Link href="/auth/sign-up">إنشاء حساب جديد</Link></p>
+        <p className="auth-muted" style={{textAlign:"left"}}><Link href="/auth/forgot-password">نسيت كلمة المرور؟</Link></p><p className="auth-muted auth-foot">ليس لديك حساب؟ <Link href="/auth/sign-up">إنشاء حساب جديد</Link></p>
       </section>
     </main>
   );
