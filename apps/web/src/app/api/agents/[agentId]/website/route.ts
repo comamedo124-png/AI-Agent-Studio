@@ -31,7 +31,7 @@ export async function GET(_request: NextRequest, context: Context) {
       WHERE s.agent_id=${agentId} AND s.organization_id=${ws.organizationId} LIMIT 1
     `;
     if (!rows[0]) return NextResponse.json({ websiteAgent: null });
-    return NextResponse.json({ websiteAgent: rows[0], embedCode: `<script src="https://YOUR-APP-DOMAIN/agent-widget.js" data-agent-key="${rows[0].public_key}" defer></script>` });
+    return NextResponse.json({ websiteAgent: rows[0], embedCode: `<script src="https://ai-agent-studio-blue.vercel.app/agent-widget.js" data-agent-key="${rows[0].public_key}" defer></script>` });
   } catch (error) {
     console.error("website_agent_get_failed", error);
     return NextResponse.json({ error: "تعذر تحميل إعدادات وكيل الموقع" }, { status: 500 });
@@ -61,7 +61,7 @@ export async function POST(request: NextRequest, context: Context) {
       RETURNING id, public_key, site_name, allowed_domains, welcome_message, primary_color, is_enabled
     `;
     await ws.sql`UPDATE agents SET status='active', updated_at=now() WHERE id=${agentId} AND organization_id=${ws.organizationId}`;
-    return NextResponse.json({ websiteAgent: rows[0], embedCode: `<script src="https://YOUR-APP-DOMAIN/agent-widget.js" data-agent-key="${rows[0].public_key}" defer></script>` }, { status: 201 });
+    return NextResponse.json({ websiteAgent: rows[0], embedCode: `<script src="https://ai-agent-studio-blue.vercel.app/agent-widget.js" data-agent-key="${rows[0].public_key}" defer></script>` }, { status: 201 });
   } catch (error) {
     console.error("website_agent_publish_failed", error);
     return NextResponse.json({ error: "تعذر نشر وكيل الموقع حالياً" }, { status: 500 });
