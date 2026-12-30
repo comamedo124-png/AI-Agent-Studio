@@ -1,7 +1,7 @@
 const modules = [
   { icon: "✦", title: "إنشاء الوكلاء", detail: "أنشئ وكيلاً، اكتب تعليماته، اختر النموذج، واحفظ إصداراته داخل مساحة عملك.", state: "متاح الآن" },
   { icon: "⌘", title: "الأدوات والاتصالات", detail: "المرحلة التالية: ربط الوكلاء بواجهات API ومصادر البيانات مع إدارة آمنة للأسرار.", state: "قيد التطوير" },
-  { icon: "◷", title: "التشغيل والمراقبة", detail: "شغّل الوكيل نصيًا وسجّل نتيجة كل عملية، ثم سنضيف لوحة مراقبة الاستخدام والتكلفة.", state: "تشغيل أساسي متاح" },
+  { icon: "◷", title: "التشغيل والمراقبة", detail: "شغّل الوكيل نصيًا وسجّل نتيجة كل عملية، ثم سنضيف لوحة مراقبة الاستخدام والتكلفة.", state: "تشغيل أساسي متاح" },\n  { icon: "🌐", title: "مساعد المواقع", detail: "انشر نافذة محادثة مستقلة على أي موقع، مع نطاقات مسموحة وقاعدة أسئلة وقواعد رد وتوجيه، دون OpenAI API.", state: "الأساس البرمجي جاهز" },
 ];
 
 export default function Home() {
@@ -12,7 +12,7 @@ export default function Home() {
         <div className="top-actions"><span className="pill">مساحة العمل</span><span className="avatar">م</span></div>
       </header>
       <section className="welcome">
-        <div><div className="eyebrow">AI AGENT WORKSPACE</div><h1>مرحبًا بك في <span className="gradient">استوديو الوكلاء</span></h1><p className="lead">منصة لبناء وكلاء الذكاء الاصطناعي وإدارة تعليماتهم وإصداراتهم وتشغيلهم، مع تطوير التكاملات والسوق التجاري على مراحل.</p><div className="actions"><a className="btn primary" href="/auth/sign-up">أنشئ حسابك وابدأ ←</a><a className="btn" href="/auth/sign-in">تسجيل الدخول</a></div></div>
+        <div><div className="eyebrow">AI AGENT WORKSPACE</div><h1>مرحبًا بك في <span className="gradient">استوديو الوكلاء</span></h1><p className="lead">منصة SaaS لبناء وكلاء خدمة العملاء وقواعد الأوامر ونشر مساعد قابل للتخصيص على أي موقع بكود تثبيت واحد، دون اشتراط نموذج ذكاء اصطناعي مدفوع.</p><div className="actions"><a className="btn primary" href="/auth/sign-up">أنشئ حسابك وابدأ ←</a><a className="btn" href="/auth/sign-in">تسجيل الدخول</a></div></div>
         <div className="workspace-chip"><span className="dot"/> البنية الأساسية وقاعدة البيانات متصلتان</div>
       </section>
       <section className="metrics">
@@ -27,7 +27,7 @@ export default function Home() {
         </article>)}
       </section>
       <section className="next-step">
-        <div><div className="eyebrow">NEXT MILESTONE</div><h2>مركز الأدوات والاتصالات</h2><p>إضافة أدوات قابلة لإعادة الاستخدام، وربطها بالوكلاء مع صلاحيات واضحة وحماية مفاتيح الربط قبل تفعيل التشغيل الآلي.</p></div>
+        <div><div className="eyebrow">NEXT MILESTONE</div><h2>نشر مساعدك على موقعك</h2><p>الخطوة التالية هي إكمال شاشة إعداد الموقع وقاعدة المعرفة، ثم عرض كود التثبيت وإحصائيات المحادثات لكل عميل.</p></div>
         <span className="next-icon">✧</span>
       </section>
       <footer className="footer"><span>AI Agent Studio</span><span>منصة مستقلة لبناء وإدارة وتسويق وكلاء الذكاء الاصطناعي</span></footer>
