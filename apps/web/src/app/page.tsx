@@ -13,7 +13,7 @@ export default function Home() {
         <div className="top-actions"><span className="pill">مساحة العمل</span><span className="avatar">م</span></div>
       </header>
       <section className="welcome">
-        <div><div className="eyebrow">AI AGENT WORKSPACE</div><h1>مرحبًا بك في <span className="gradient">استوديو الوكلاء</span></h1><p className="lead">منصة SaaS لبناء وكلاء خدمة العملاء وقواعد الأوامر ونشر مساعد قابل للتخصيص على أي موقع بكود تثبيت واحد، دون اشتراط نموذج ذكاء اصطناعي مدفوع.</p><div className="actions"><a className="btn primary" href="/website-assistant">أنشئ مساعد موقعك ←</a><a className="btn" href="/auth/sign-up">إنشاء حساب</a><a className="btn" href="/auth/sign-in">تسجيل الدخول</a></div></div>
+        <div><div className="eyebrow">AI AGENT WORKSPACE</div><h1>مرحبًا بك في <span className="gradient">استوديو الوكلاء</span></h1><p className="lead">منصة SaaS لبناء وكلاء خدمة العملاء وقواعد الأوامر ونشر مساعد قابل للتخصيص على أي موقع بكود تثبيت واحد، دون اشتراط نموذج ذكاء اصطناعي مدفوع.</p><div className="actions"><a className="btn primary" href="/dashboard/website-assistant">أنشئ مساعد موقعك ←</a><a className="btn" href="/tools">عرض الأدوات والأسعار</a><a className="btn" href="/auth/sign-up">إنشاء حساب</a><a className="btn" href="/auth/sign-in">تسجيل الدخول</a></div></div>
         <div className="workspace-chip"><span className="dot"/> البنية الأساسية وقاعدة البيانات متصلتان</div>
       </section>
       <section className="metrics">
