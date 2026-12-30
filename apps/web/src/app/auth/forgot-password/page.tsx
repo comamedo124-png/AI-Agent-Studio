@@ -12,9 +12,10 @@ export default function ForgotPasswordPage() {
   async function submit(e:FormEvent<HTMLFormElement>){
     e.preventDefault();setError("");setPending(true);
     try{
-      await authClient.requestPasswordReset({email,redirectTo:`${window.location.origin}/auth/reset-password`});
+      const result = await authClient.requestPasswordReset({email,redirectTo:`${window.location.origin}/auth/reset-password`});
+      if (result.error) throw new Error(result.error.message || "تعذر إرسال رابط الاستعادة.");
       setSent(true);
-    }catch(err){console.error("password_reset_request_failed",err);setError("تعذر إرسال رابط الاستعادة. تحقق من البريد وحاول مرة أخرى.");}
+    }catch(err){console.error("password_reset_request_failed",err);setError(err instanceof Error ? err.message : "تعذر إرسال رابط الاستعادة. تحقق من البريد وحاول مرة أخرى.");}
     finally{setPending(false);}
   }
   return <main className="auth-shell"><section className="auth-card">
